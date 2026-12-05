@@ -1,0 +1,14 @@
+{
+  "id": "yomihub-plugin-filter",
+  "name": "YomiHub Plugin Filter",
+  "version": "0.6.8",
+  "minAppVersion": "0.6.8",
+  "dataFiles": [
+    {
+      "path": "data/filter_v2_rules.json",
+      "size": 785,
+      "sha256": "87208f9f624d3f5f4eb2d186bf90707db302396b00ce1eae870d8140ede9af88"
+    }
+  ],
+  "changelog": "Initial Method A split for New Filter (FilterV2Sheet, checkbox enforcement, multi-runtime guide)."
+}

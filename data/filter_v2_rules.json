@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "enforceCheckboxOnly": true,
+  "openMax": 8,
+  "searchMin": 15,
+  "sections": [
+    "sort",
+    "status",
+    "category",
+    "contentRating",
+    "country",
+    "releaseYear",
+    "searchBy",
+    "rating",
+    "translation",
+    "genre",
+    "other"
+  ],
+  "typeHints": {
+    "sort": "sort",
+    "order": "sort",
+    "status": "status",
+    "state": "status",
+    "category": "category",
+    "vb_tab": "category",
+    "ratings": "contentRating",
+    "nsfw": "contentRating",
+    "country": "country",
+    "year": "releaseYear",
+    "searchby": "searchBy",
+    "author": "searchBy",
+    "rating": "rating",
+    "score": "rating",
+    "lang": "translation",
+    "locale": "translation",
+    "genre": "genre",
+    "tags": "genre",
+    "vb_genre": "genre"
+  }
+}
