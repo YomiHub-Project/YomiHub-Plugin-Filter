@@ -1,15 +1,15 @@
-# SOURCE_MAP - YomiHub-Plugin-Filter (0.6.9)
+# SOURCE_MAP - YomiHub-Plugin-Filter (0.7.0)
 
 - **Plugin ID:** `yomihub-plugin-filter`
 - **Package Dart:** `yomihub_plugin_filter`
 - **Tên hiển thị (VI):** Bộ lọc của tiện ích
 - **Hiển thị trên Android TV (`tvPluginIds`):** Có
-- **Phiên bản đồng bộ:** `0.6.9` (`minAppVersion`: `0.6.9`)
-- **Thời gian sinh (local):** `2026-12-08 22:04:37 +07:00`
-- **Thời gian sinh (UTC):** `2026-12-08T15:04:37Z`
+- **Phiên bản đồng bộ:** `0.7.0` (`minAppVersion`: `0.7.0`)
+- **Thời gian sinh (local):** `2026-12-11 08:50:09 +07:00`
+- **Thời gian sinh (UTC):** `2026-12-11T01:50:09Z`
 - **Tổng số tệp nguồn:** `13`
-- **Tổng dung lượng:** `137740` bytes
-- **Ghi chú dữ liệu `manifest_patch_069.json`:** Tính từ bản dữ liệu hiện có tại D:\A.I Project\A.I Project - YomiHub Project\YomiHub-Project\audit\audit-0.6.8\antigravity\plugins\YomiHub-Plugin-Filter\data/filter_v2_rules.json (cần tính lại nếu sửa data/ cho 0.6.9).
+- **Tổng dung lượng:** `138512` bytes
+- **Ghi chú dữ liệu `manifest_patch_070.json`:** Không tìm thấy thư mục data hiện có; cần tính lại size & sha256 trên repo đích.
 - **Bảo toàn repo đích:** Giữ nguyên `LICENSE` (GPL-3.0) và thư mục `A.I Brain - Second Brain/` khi chép `source/` và `SOURCE_MAP.md` vào repo đích.
 
 | # | Nguồn (`overlay/...`) | Đích (`source/...`) | Kích thước (bytes) | SHA-256 |
@@ -21,7 +21,7 @@
 | 5 | `overlay/lib/yomihub/filters/filter_loader.dart` | `source/lib/yomihub/filters/filter_loader.dart` | 5055 | `42c1a75aa310237a81643284145da56200a3e6cef9db282b01bdaa0852f55bc9` |
 | 6 | `overlay/lib/yomihub/filters/filter_profiles.dart` | `source/lib/yomihub/filters/filter_profiles.dart` | 9191 | `e646a9c8f934bc4091b258f9d3ce6a47339930a7fb1257f95968f1a4d573fac6` |
 | 7 | `overlay/lib/yomihub/filters/filter_refresh.dart` | `source/lib/yomihub/filters/filter_refresh.dart` | 7492 | `a32390578d3b8312a6820ea435680f2e14e3aaa01930ff47f377ac1f90ac837f` |
-| 8 | `overlay/lib/yomihub/filters/filter_sheet.dart` | `source/lib/yomihub/filters/filter_sheet.dart` | 21628 | `3f60f412cf125bcfd078e90da2ed4f0a88b855240a07b2c64805e2b2ce684120` |
+| 8 | `overlay/lib/yomihub/filters/filter_sheet.dart` | `source/lib/yomihub/filters/filter_sheet.dart` | 22400 | `df125deeef45135b909e4975e8a43ba7a4603dda354da3c35131204cbe7afbd7` |
 | 9 | `overlay/lib/yomihub/filters/filter_v2_classifier.dart` | `source/lib/yomihub/filters/filter_v2_classifier.dart` | 28904 | `d96c921c56a08f76983c790ab2f2fb98b2691bfdbe8aa98a7d7cc48b7e6feca4` |
 | 10 | `overlay/lib/yomihub/filters/filter_v2_sheet.dart` | `source/lib/yomihub/filters/filter_v2_sheet.dart` | 27808 | `4915ae91923924f5dbc768ec779c69d10b35bbe88363a40264e59f9d96b47509` |
 | 11 | `overlay/lib/yomihub/filters/genre_filter.dart` | `source/lib/yomihub/filters/genre_filter.dart` | 5743 | `72150f51e779bb86bb32f464cd834267a801f122e5e6a02c81af0a557d2c7f81` |
