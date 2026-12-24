@@ -17,10 +17,25 @@ import 'package:mangayomi/utils/log/logger.dart';
 const int kYomiMultiMaxVariants = 6;
 
 final RegExp _sortLike = RegExp(
-  r'(sort|order|ordenar|trier|tri |sắp xếp|sap xep|xếp theo|thứ tự|sırala|sortieren|ordina|並べ|排序|정렬|'
-  r'search (by|type)|tìm theo|tìm kiếm theo|kiểu tìm|buscar por|rechercher par)',
+  r'(sort|order|ordenar|orden|ordenação|ordenacao|classificar|trier|tri |'
+  r'sắp xếp|sap xep|xếp theo|thứ tự|sırala|sortieren|ordina|сортиров|порядок|'
+  r'urutkan|urutan|เรียงตาม|เรียงลำดับ|並べ|並び|ソート|表示順|排序|排列|정렬|'
+  r'search (by|type|mode|in)|tìm theo|tìm kiếm theo|kiểu tìm|cách tìm|'
+  r'buscar por|pesquisar por|rechercher par|поиск по|검색 기준|ค้นหาตาม)',
   caseSensitive: false,
 );
+
+const Set<String> _singleSelectTypes = {
+  'sort',
+  'order',
+  'orderby',
+  'sortby',
+  'ir_sort',
+  'searchby',
+  'search_by',
+  'searchtype',
+  'search_type',
+};
 
 final RegExp _allLike = RegExp(
   r'^\s*(all|any|none|default|tất cả|tat ca|mọi|bất kỳ|todos?|todas?|tous|toutes|alle|tutti|全部|すべて|전체|все|hepsi|semua|ทั้งหมด|-+|—|\*)\s*$',
@@ -36,7 +51,12 @@ String _label(dynamic o) {
 }
 
 /// Bộ lọc kiểu sắp xếp / "tìm theo" chỉ chọn một (gộp kết quả vô nghĩa).
-bool yomiSelectMultiAllowed(SelectFilter f) => f.values.length > 2 && !_sortLike.hasMatch(f.name);
+bool yomiSelectMultiAllowed(SelectFilter f) {
+  if (f.values.length <= 2) return false;
+  final typeKey = (f.type ?? '').trim().toLowerCase();
+  if (typeKey.isNotEmpty && _singleSelectTypes.contains(typeKey)) return false;
+  return !_sortLike.hasMatch(f.name);
+}
 
 /// Ô [i] là lựa chọn "Tất cả / Mặc định".
 bool yomiSelectIsAll(SelectFilter f, int i) =>
@@ -92,31 +112,70 @@ bool yomiSelectToggle(SelectFilter f, int i) {
 
 /// Tách danh sách bộ lọc có SelectFilter chọn nhiều thành các bản chọn một.
 /// Trả về `[filters]` khi không có chọn nhiều.
+List<List<int>> _multiSelectPaths(List<dynamic> items, [List<int> prefix = const []]) {
+  final paths = <List<int>>[];
+  for (var i = 0; i < items.length; i++) {
+    final f = items[i];
+    final path = [...prefix, i];
+    if (f is SelectFilter && f.multi.length >= 2) {
+      paths.add(path);
+    } else if (f is GroupFilter) {
+      paths.addAll(_multiSelectPaths(f.state, path));
+    }
+  }
+  return paths;
+}
+
+SelectFilter? _selectAtPath(List<dynamic> root, List<int> path) {
+  dynamic cur = root;
+  for (final idx in path) {
+    if (cur is List) {
+      if (idx < 0 || idx >= cur.length) return null;
+      cur = cur[idx];
+    } else if (cur is GroupFilter) {
+      if (idx < 0 || idx >= cur.state.length) return null;
+      cur = cur.state[idx];
+    } else {
+      return null;
+    }
+  }
+  return cur is SelectFilter ? cur : null;
+}
+
+void _clearAllMulti(List<dynamic> items) {
+  for (final f in items) {
+    if (f is SelectFilter) {
+      f.multi = <int>[];
+    } else if (f is GroupFilter) {
+      _clearAllMulti(f.state);
+    }
+  }
+}
+
 List<List<dynamic>> yomiExpandMultiSelect(List<dynamic> filters) {
   List<List<dynamic>> variants = [filters];
-  for (var idx = 0; idx < filters.length; idx++) {
-    final f = filters[idx];
-    if (f is! SelectFilter || f.multi.length < 2) continue;
+  for (final path in _multiSelectPaths(filters)) {
+    final f = _selectAtPath(filters, path);
+    if (f == null || f.multi.length < 2) continue;
     final chosen = yomiSelectChosen(f);
     final next = <List<dynamic>>[];
     for (final v in variants) {
       for (final c in chosen) {
         if (next.length >= kYomiMultiMaxVariants) break;
         final copy = _copy(v);
-        final sf = copy[idx] as SelectFilter;
+        final sf = _selectAtPath(copy, path);
+        if (sf == null) continue;
         sf.state = c;
         sf.multi = <int>[];
         next.add(copy);
       }
     }
-    variants = next;
+    if (next.isNotEmpty) variants = next;
   }
   if (variants.length > 1) {
     // các SelectFilter chọn nhiều còn lại (khi đã chạm trần) → chỉ ô đầu
     for (final v in variants) {
-      for (final f in v) {
-        if (f is SelectFilter) f.multi = <int>[];
-      }
+      _clearAllMulti(v);
     }
   }
   return variants;
